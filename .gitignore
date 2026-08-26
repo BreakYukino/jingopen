@@ -1,0 +1,72 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Local secrets
+.env
+.env.*
+!.env.example
+apikey.txt
+model.txt
+base_url.txt
+admin_token.txt
+voice_config.json
+*.key
+*.pem
+
+# Runtime outputs
+logs/*
+!logs/.gitkeep
+*.log
+
+# Data outputs
+data/processed/*
+!data/processed/.gitkeep
+data/backups/
+data/models/
+/outputs/
+/src.zip
+
+# Notebooks
+.ipynb_checkpoints/
+
+# IDE / OS
+.vscode/
+!.vscode/
+!.vscode/settings.json
+.idea/
+.DS_Store
+Thumbs.db
+
+# Frontend
+node_modules/
+playwright-report/
+test-results/
+.next/
+dist/
+build/
+
+# Docker / local infra
+docker-compose.override.yml
+
+# External cloned tools
+wechatmsg/
+
+# Private exported chats / persona source data
+private-chat-exports/
+private/
+config/private/
+.public-source/

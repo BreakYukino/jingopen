@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>AI Memory Live2D Companion</title>
+    <link rel="stylesheet" href="/web/styles.css?v=20260820-2" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="stage" aria-label="Live2D companion stage">
+        <img
+          id="xiaojing-portrait"
+          src="/web/assets/xiaojing-high-school.png"
+          alt="高中生小景"
+        />
+        <canvas id="live2d-canvas"></canvas>
+        <div id="model-controls" class="model-controls" aria-label="小景模型控制">
+          <button id="model-auto" type="button" aria-pressed="true" disabled>自动动作：开</button>
+          <button id="model-gaze" type="button" aria-pressed="true" disabled>鼠标视线：开</button>
+          <button id="model-mesh" type="button" aria-pressed="false" disabled>网格：关</button>
+          <button id="model-microphone" type="button" aria-pressed="false" disabled>麦克风口型：关</button>
+          <button id="model-speech-test" type="button" aria-pressed="false" disabled>说话测试：关</button>
+          <button id="model-reset" type="button" disabled>复位</button>
+        </div>
+        <div id="model-status" class="model-status">小景可动模型正在加载...</div>
+      </section>
+
+      <section class="chat-panel" aria-label="Chat panel">
+        <header class="chat-header">
+          <div>
+            <h1>Memory Companion</h1>
+            <p id="api-status">正在检查服务...</p>
+            <p id="voice-status" class="voice-status">语音服务待检查</p>
+            <div class="relationship-status" aria-label="关系状态">
+              <span id="relationship-label">熟人安全</span>
+              <span id="relationship-detail">阶段 new · 20/20/20</span>
+              <span class="relationship-meter" aria-hidden="true">
+                <span id="relationship-progress"></span>
+              </span>
+            </div>
+          </div>
+          <div class="header-actions">
+            <button id="exit-session" class="exit-button" type="button">退出并保存</button>
+            <a class="docs-link" href="/docs" target="_blank" rel="noreferrer">API Docs</a>
+            <a class="admin-entry" href="/admin" aria-label="管理页面" title="管理页面">管理</a>
+          </div>
+        </header>
+
+        <form id="auth-form" class="auth-panel">
+          <label for="auth-token-input">本地访问令牌</label>
+          <div class="auth-row">
+            <input
+              id="auth-token-input"
+              name="token"
+              type="password"
+              autocomplete="current-password"
+              placeholder="admin_token.txt"
+            />
+            <button type="submit">验证</button>
+          </div>
+          <p id="auth-status">等待验证</p>
+        </form>
+
+        <form id="api-key-form" class="api-key-panel" hidden>
+          <label for="api-key-input">ChatGPT API Key</label>
+          <div class="api-key-row">
+            <input
+              id="api-key-input"
+              name="api_key"
+              type="password"
+              autocomplete="off"
+              placeholder="sk-..."
+            />
+            <button type="submit">保存</button>
+          </div>
+          <label for="model-input">模型</label>
+          <input
+            id="model-input"
+            name="model"
+            type="text"
+            autocomplete="off"
+            placeholder="gpt-5.5"
+          />
+          <label for="base-url-input">Base URL</label>
+          <input
+            id="base-url-input"
+            name="base_url"
+            type="text"
+            autocomplete="off"
+            placeholder="https://api.sailapi.top/v1"
+          />
+          <p>Key 保存到 apikey.txt，模型保存到 model.txt，Base URL 保存到 base_url.txt。</p>
+        </form>
+
+        <div id="messages" class="messages" aria-live="polite"></div>
+
+        <form id="chat-form" class="composer">
+          <input
+            id="message-input"
+            name="message"
+            type="text"
+            autocomplete="off"
+            placeholder="和小景说点什么..."
+          />
+          <button id="send-message" type="submit">发送</button>
+          <button id="stop-generation" class="stop-button" type="button" hidden>停止</button>
+          <button id="voice-toggle" class="voice-button" type="button" aria-pressed="false" disabled>
+            语音：关
+          </button>
+          <button id="stop-speech" class="stop-button" type="button" hidden>停语音</button>
+        </form>
+      </section>
+    </main>
+
+    <script type="module" src="/web/app.js?v=20260820-2"></script>
+  </body>
+</html>

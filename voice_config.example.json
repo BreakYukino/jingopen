@@ -1,0 +1,19 @@
+{
+  "enabled": false,
+  "auto_start": false,
+  "project_path": "E:/path/to/GPT-SoVITS",
+  "tts_config_path": "GPT_SoVITS/configs/tts_infer.yaml",
+  "prewarm": true,
+  "startup_timeout_seconds": 90,
+  "base_url": "http://127.0.0.1:9880",
+  "ref_audio_path": "E:/path/to/xiaojing-reference.wav",
+  "prompt_text": "与参考音频完全一致的文本",
+  "text_lang": "zh",
+  "prompt_lang": "zh",
+  "sample_rate": 32000,
+  "timeout_seconds": 120,
+  "fragment_interval": 0.15,
+  "min_chunk_chars": 16,
+  "soft_chunk_chars": 48,
+  "hard_chunk_chars": 80
+}

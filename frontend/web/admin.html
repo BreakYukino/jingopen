@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>小景后台管理</title>
+    <link rel="stylesheet" href="/web/admin.css?v=20260804-1" />
+  </head>
+  <body>
+    <main class="admin-shell">
+      <header class="admin-header">
+        <div>
+          <h1>小景后台管理</h1>
+          <p id="admin-status">正在读取本地状态...</p>
+        </div>
+        <div class="admin-actions">
+          <button id="admin-logout" type="button" hidden>退出管理</button>
+          <a href="/" class="chat-link">返回聊天</a>
+        </div>
+      </header>
+
+      <section id="admin-auth" class="admin-auth">
+        <form id="admin-auth-form">
+          <label for="admin-token-input">本地访问令牌</label>
+          <div>
+            <input id="admin-token-input" type="password" autocomplete="current-password" placeholder="admin_token.txt" />
+            <button type="submit">验证</button>
+          </div>
+          <p id="admin-auth-status">等待验证</p>
+        </form>
+      </section>
+
+      <div id="admin-content" hidden>
+
+      <section class="summary-grid" aria-label="状态摘要">
+        <article>
+          <span>归档总数</span>
+          <strong id="summary-archives">0</strong>
+        </article>
+        <article>
+          <span>未迭代归档</span>
+          <strong id="summary-dialogue">0</strong>
+        </article>
+        <article>
+          <span>已迭代归档</span>
+          <strong id="summary-completed">0</strong>
+        </article>
+        <article>
+          <span>关系状态</span>
+          <strong id="summary-affinity">-</strong>
+          <small id="summary-affinity-detail">亲近 - · 信任 - · 稳定 -</small>
+        </article>
+        <article>
+          <span>生成首字延迟</span>
+          <strong id="summary-generation">-</strong>
+          <small id="summary-generation-detail">暂无生成样本</small>
+        </article>
+        <article>
+          <span>语音首音频延迟</span>
+          <strong id="summary-speech">-</strong>
+          <small id="summary-speech-detail">暂无语音样本</small>
+        </article>
+      </section>
+
+      <nav class="tabs" aria-label="后台视图">
+        <button type="button" class="active" data-tab="review">归档审阅</button>
+        <button type="button" data-tab="sessions">对话归档</button>
+        <button type="button" data-tab="memories">记忆系统</button>
+        <button type="button" data-tab="persona">小景人格</button>
+        <button type="button" data-tab="data">数据安全</button>
+      </nav>
+
+      <section id="tab-review" class="tab-panel active">
+        <div class="review-workbench">
+          <aside class="review-list" aria-label="待审阅归档">
+            <div class="review-list-heading">
+              <div>
+                <strong>归档队列</strong>
+                <span id="review-list-count" class="item-meta">0 条</span>
+              </div>
+              <select id="review-filter">
+                <option value="pending_dialogue_iteration">未迭代</option>
+                <option value="all">全部</option>
+                <option value="completed">已迭代</option>
+              </select>
+            </div>
+            <label class="search-field" for="review-search">
+              <span>搜索归档</span>
+              <input id="review-search" type="search" placeholder="日期或 Session" autocomplete="off" />
+            </label>
+            <div id="review-archive-list" class="archive-list"></div>
+          </aside>
+
+          <section class="review-detail" aria-label="归档复盘详情">
+            <header class="review-detail-header">
+              <div>
+                <span id="review-kicker" class="item-meta">未选择归档</span>
+                <h2 id="review-title">选择一段归档开始审阅</h2>
+              </div>
+              <span id="review-badge" class="status-badge">-</span>
+            </header>
+
+            <div class="review-columns">
+              <section class="review-pane transcript-pane">
+                <div class="pane-heading">
+                  <h3>对话原文</h3>
+                  <span id="review-turn-count" class="item-meta">0 条</span>
+                </div>
+                <div id="review-turns" class="turn-list"></div>
+              </section>
+
+              <section class="review-form review-pane" aria-label="AI 复盘结果">
+                <div class="review-panel-heading">
+                  <div>
+                    <h3>AI 复盘</h3>
+                    <span id="review-model" class="item-meta">与小景共用模型</span>
+                  </div>
+                  <button type="button" id="review-analyze">开始分析</button>
+                </div>
+                <label class="review-summary-field">
+                  <span>复盘摘要</span>
+                  <textarea id="review-summary" class="review-summary empty" rows="3" disabled>尚未分析。</textarea>
+                </label>
+                <div id="review-selection-tools" class="selection-tools" hidden>
+                  <span id="review-selection-count">已选择 0 / 0</span>
+                  <div>
+                    <button type="button" id="review-select-all">全选</button>
+                    <button type="button" id="review-select-none">清空</button>
+                  </div>
+                </div>
+                <div id="review-proposals" class="review-proposals"></div>
+                <div class="review-actions">
+                  <button type="button" id="review-save" class="secondary-action" disabled>保存修改</button>
+                  <button type="button" id="review-apply" disabled>批准并应用</button>
+                  <span id="review-submit-status" aria-live="polite"></span>
+                </div>
+              </section>
+            </div>
+          </section>
+        </div>
+      </section>
+
+      <section id="tab-sessions" class="tab-panel">
+        <div class="toolbar">
+          <label for="session-filter">筛选</label>
+          <select id="session-filter">
+            <option value="all">全部</option>
+            <option value="pending_dialogue_iteration">未迭代</option>
+            <option value="completed">已迭代</option>
+            <option value="anomalies">异常</option>
+          </select>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>归档名</th>
+                <th>结束时间</th>
+                <th>Session</th>
+                <th>消息</th>
+                <th>迭代状态</th>
+                <th>关系事件</th>
+                <th>归档</th>
+              </tr>
+            </thead>
+            <tbody id="sessions-body"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="tab-memories" class="tab-panel">
+        <div class="memory-system-grid">
+          <section>
+            <h2>普通记忆</h2>
+            <p class="section-hint">事实、偏好、情绪、事件。只应由归档复盘确认后写入。</p>
+            <div id="ordinary-memories-list" class="item-list"></div>
+          </section>
+          <section>
+            <h2>RME 关系记忆</h2>
+            <p class="section-hint">共同经历、反思、关系节点、边界。用于关系感知检索。</p>
+            <div id="relationship-memories-list" class="item-list"></div>
+          </section>
+        </div>
+      </section>
+
+      <section id="tab-persona" class="tab-panel">
+        <div id="persona-docs" class="doc-list"></div>
+      </section>
+
+      <section id="tab-data" class="tab-panel">
+        <div class="data-safety-panel">
+          <header>
+            <div>
+              <h2>运行数据备份与恢复</h2>
+              <p class="section-hint">备份包含 data/processed 全部运行数据，恢复前会自动创建当前状态安全快照。</p>
+            </div>
+            <button id="backup-create" type="button">创建备份</button>
+          </header>
+          <label for="backup-select">已有备份</label>
+          <select id="backup-select"></select>
+          <div class="data-safety-actions">
+            <a id="backup-download" class="chat-link" href="#" download>下载备份</a>
+            <button id="backup-validate" type="button">校验备份</button>
+            <button id="backup-restore" class="danger-action" type="button">恢复所选备份</button>
+          </div>
+          <p id="backup-status" aria-live="polite">尚未执行操作。</p>
+        </div>
+      </section>
+      </div>
+    </main>
+
+    <script src="/web/admin.js?v=20260804-1"></script>
+  </body>
+</html>
